@@ -11,8 +11,7 @@ class City extends Model
 {
     use SoftDeletes;
 
-    public function province()
-    {
+    public function province(){
         return $this->belongsTo(Province::class);
     }
 }
