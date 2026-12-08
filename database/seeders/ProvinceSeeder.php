@@ -20,7 +20,7 @@ class ProvinceSeeder extends Seeder
             'code' => 'NTT', 'name' => 'Nusa Tenggara Timur'
         ]);
         Province::create([
-        'code' => 'JATIM', 'name' => 'Jawa Timur'
+            'code' => 'JATIM', 'name' => 'Jawa Timur'
     ]);
     }
 }
