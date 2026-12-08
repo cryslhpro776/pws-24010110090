@@ -53,7 +53,7 @@ class CityController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(city $city)
+    public function destroy(City $city)
     {
         abort_if($city->districts()->exists(), 409, 'City still has districts.');
         $city->delete();

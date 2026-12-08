@@ -25,8 +25,8 @@ class DistrictRequest extends FormRequest
     {
         $wajib = $this->isMethod('patch') ? 'sometimes' : 'required';
         return [
-            'city_id' => [$wajib, 'integer', Rule::exists('cities', 'id')->whereNull('deleted_at')],
-            'code' => [$wajib, 'string', 'max:10', Rule::unique('districts')->ignore($this->route('district'))],
+            'city_id' => [$wajib, 'integer', rule::exists('cities', 'id')->whereNull('deleted_at')],
+            'code' => [$wajib, 'string', 'max:10', rule::unique('districts')->ignore($this->route('district'))],
             'name' => [$wajib, 'string', 'max:100'],
         ];
     }
