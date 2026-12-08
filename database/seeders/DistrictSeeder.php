@@ -13,7 +13,7 @@ class DistrictSeeder extends Seeder
      */
     public function run(): void
     {
-         $surabaya = City::where('code', '35.78')->firstOrFail();
+        $surabaya = City::where('code', '35.78')->firstOrFail();
         $malang = City::where('code', '35.73')->firstOrFail();
         $sidoarjo = City::where('code', '35.15')->firstOrFail();
         $gresik = City::where('code', '35.25')->firstOrFail();
