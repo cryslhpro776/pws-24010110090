@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         ProvinceSeeder::class,
         CitySeeder::class,
         DistrictSeeder::class,
+        UserSeeder::class,
         ]);
         
         User::factory()->create([
