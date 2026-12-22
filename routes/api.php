@@ -35,8 +35,27 @@ Route::middleware('auth:api')->group(function () {
         ->middleware('can:manage-provinces');
 });
 
-// City dan District (dari Tugas 1 & 2, tidak diubah)
-Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
-Route::apiResource('cities', CityController::class);
-Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
-Route::apiResource('districts', DistrictController::class);
+// City dan District: wajib login
+Route::middleware('auth:api')->group(function () {
+    Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
+    Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
+
+    Route::apiResource('cities', CityController::class)
+        ->only(['index', 'show']);
+    Route::apiResource('districts', DistrictController::class)
+        ->only(['index', 'show']);
+
+    Route::middleware('can:manage-regions')->group(function () {
+        Route::apiResource('cities', CityController::class)
+            ->except(['index', 'show']);
+        Route::apiResource('districts', DistrictController::class)
+            ->except(['index', 'show']);
+    });
+
+    Route::middleware('can:restore-regions')->group(function () {
+        Route::post('cities/{id}/restore', [CityController::class, 'restore'])
+            ->whereNumber('id');
+        Route::post('districts/{id}/restore', [DistrictController::class, 'restore'])
+            ->whereNumber('id');
+    });
+});
