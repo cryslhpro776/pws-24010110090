@@ -24,3 +24,30 @@ NIM: 24010110090
 - POST /api/districts
 - PUT/PATCH /api/districts/{id_district}
 - DELETE /api/districts/{id_district}
+
+## Tugas 3: Hak Akses
+
+| Endpoint | Tanpa token | user | operator | admin |
+|---|---|---|---|---|
+| GET provinces, cities, districts | 401 | 200 | 200 | 200 |
+| POST, PUT, PATCH, DELETE provinces | 401 | 403 | 403 | ✓ |
+| POST, PUT, PATCH, DELETE cities dan districts | 401 | 403 | ✓ | ✓ |
+| POST restore cities dan districts | 401 | 403 | 403 | ✓ |
+
+## Contoh Respons Restore
+
+### Berhasil (200)
+
+`POST /api/cities/5/restore` dengan token admin
+
+```json
+{"data":{"id":5,"province_id":3,"code":"99.99","name":"Kota Uji","created_at":"2026-12-22T18:23:29.000000Z","updated_at":"2026-12-22T18:28:58.000000Z"}}
+```
+
+### Ditolak (409)
+
+`POST /api/cities/6/restore` saat provinsinya masih terhapus
+
+```json
+{ "message": "Province is deleted." }
+```
