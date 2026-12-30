@@ -51,3 +51,7 @@ NIM: 24010110090
 ```json
 { "message": "Province is deleted." }
 ```
+## Tugas 4
+```json
+{"message":"city.updated","context":{"user_id":1,"id":3,"changes":{"code":{"old":"35.15","new":"52.71"},"name":{"old":"Kabupaten Sidoarjo","new":"Kabipaten Lombok Barat"}}},"level":200,"level_name":"INFO","channel":"local","datetime":"2026-12-30T10:36:20.373290+00:00","extra":{"request_id":"d206ad3f-cd6d-453b-b0b1-411ec7022c26"}}
+```
