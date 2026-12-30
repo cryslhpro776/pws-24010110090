@@ -28,7 +28,7 @@ class AuditLogTest extends TestCase
         $this->admin = User::factory()->create(['role' => 'admin']);
         $this->operator = User::factory()->create(['role' => 'operator']);
         $this->user = User::factory()->create(['role' => 'user']);
-        $this->province = Province::create(['code' => 'JATIM', 'name' => 'Jawa Timur']);
+        $this->province = Province::create(['code' => 'PKP', 'name' => 'Pangkep']);
     }
 
     private function buatCity(string $code = '35.78', string $name = 'Kota Surabaya'): City
